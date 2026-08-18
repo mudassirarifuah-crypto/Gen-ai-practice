@@ -1,0 +1,11 @@
+langchain
+langchain-core
+langchain-community
+langchain-groq
+langchain-google-genai
+langchain-ollama
+langchain-nvidia-ai-endpoints
+faiss-cpu
+python-dotenv
+pydantic
+uvicorn

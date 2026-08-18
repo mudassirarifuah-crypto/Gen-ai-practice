@@ -1,0 +1,418 @@
+
+<style>
+  :root { --tab-active: var(--color-background-primary); }
+  .lc-wrap { font-family: var(--font-sans); padding: 1rem 0; max-width: 100%; }
+  .tabs { display: flex; gap: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn { background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 16px; font-size: 14px; color: var(--color-text-secondary); cursor: pointer; font-family: var(--font-sans); transition: color 0.15s; margin-bottom: -0.5px; }
+  .tab-btn.active { color: var(--color-text-primary); border-bottom-color: #7F77DD; font-weight: 500; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .concept-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; margin-bottom: 10px; border-left: 3px solid #7F77DD; }
+  .concept-label { font-size: 12px; font-weight: 500; color: #534AB7; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .concept-code { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-primary); background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 10px; margin-top: 6px; white-space: pre-wrap; word-break: break-all; }
+  .concept-note { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .q-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 12px; background: var(--color-background-primary); }
+  .q-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; cursor: pointer; gap: 12px; }
+  .q-header:hover { background: var(--color-background-secondary); }
+  .q-num { font-size: 12px; font-weight: 500; background: var(--color-background-secondary); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--color-text-secondary); }
+  .q-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+  .q-badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; white-space: nowrap; font-weight: 500; }
+  .badge-easy { background: #EAF3DE; color: #3B6D11; }
+  .badge-medium { background: #FAEEDA; color: #854F0B; }
+  .badge-hard { background: #FAECE7; color: #993C1D; }
+  .q-chevron { font-size: 16px; color: var(--color-text-secondary); transition: transform 0.2s; }
+  .q-body { display: none; padding: 0 16px 16px; border-top: 0.5px solid var(--color-border-tertiary); }
+  .q-body.open { display: block; }
+  .q-section { margin-top: 12px; }
+  .q-section-label { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .q-section-text { font-size: 14px; color: var(--color-text-primary); line-height: 1.6; }
+  .q-code { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary); background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; margin-top: 6px; white-space: pre-wrap; word-break: break-all; }
+  .q-hint { background: #EEEDFE; border-radius: var(--border-radius-md); padding: 10px 12px; margin-top: 10px; font-size: 13px; color: #3C3489; border-left: 3px solid #7F77DD; }
+  .ask-btn { margin-top: 12px; font-size: 13px; background: none; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 12px; cursor: pointer; color: var(--color-text-secondary); font-family: var(--font-sans); }
+  .ask-btn:hover { background: var(--color-background-secondary); }
+  .topic-tag { font-size: 11px; padding: 2px 8px; background: #E1F5EE; color: #0F6E56; border-radius: 20px; font-weight: 500; }
+</style>
+
+<div class="lc-wrap">
+  <h2 class="sr-only">LangChain Learning Mentor — Concepts, Practice Questions, and Solutions</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('concepts')">Essential Concepts</button>
+    <button class="tab-btn" onclick="switchTab('questions')">Practice Questions</button>
+  </div>
+
+  <div id="tab-concepts" class="tab-panel active">
+    <div class="concept-card">
+      <div class="concept-label">1 — PromptTemplate</div>
+      <div class="concept-code">from langchain.prompts import PromptTemplate
+pt = PromptTemplate(input_variables=["topic"], template="Explain {topic} simply.")</div>
+      <div class="concept-note">Core building block. Variables go in curly braces; always declare them in <code>input_variables</code>.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">2 — ChatPromptTemplate</div>
+      <div class="concept-code">from langchain.prompts import ChatPromptTemplate
+chat_pt = ChatPromptTemplate.from_messages([
+  ("system", "You are a helpful assistant."),
+  ("human", "{question}")
+])</div>
+      <div class="concept-note">For chat models. Separates system and human roles explicitly.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">3 — LLMChain (classic)</div>
+      <div class="concept-code">from langchain.chains import LLMChain
+chain = LLMChain(llm=llm, prompt=pt)
+result = chain.run(topic="neural networks")</div>
+      <div class="concept-note">Combines prompt + model. <code>run()</code> returns a string; <code>invoke()</code> returns a dict.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">4 — LCEL pipe syntax (modern)</div>
+      <div class="concept-code">chain = prompt | llm | StrOutputParser()
+chain.invoke({"question": "What is RAG?"})</div>
+      <div class="concept-note">LangChain Expression Language. Preferred over LLMChain in new code — composable and streamable.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">5 — ConversationBufferMemory</div>
+      <div class="concept-code">from langchain.memory import ConversationBufferMemory
+memory = ConversationBufferMemory()
+chain = ConversationChain(llm=llm, memory=memory)</div>
+      <div class="concept-note">Stores full conversation history. Use <code>ConversationSummaryMemory</code> to compress long chats.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">6 — Tool + Agent</div>
+      <div class="concept-code">from langchain.agents import initialize_agent, Tool
+tools = [Tool(name="Search", func=search.run, description="...")]
+agent = initialize_agent(tools, llm, agent="zero-shot-react-description")</div>
+      <div class="concept-note">Agents decide which tool to use at runtime. The description field is critical — it tells the LLM when to pick the tool.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">7 — VectorStore retriever (RAG)</div>
+      <div class="concept-code">from langchain.vectorstores import FAISS
+db = FAISS.from_documents(docs, embeddings)
+retriever = db.as_retriever(search_kwargs={"k": 3})</div>
+      <div class="concept-note">Backbone of Retrieval-Augmented Generation. Pair with <code>RetrievalQA</code> or LCEL for Q&amp;A over docs.</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">8 — SequentialChain</div>
+      <div class="concept-code">from langchain.chains import SimpleSequentialChain
+chain = SimpleSequentialChain(chains=[chain1, chain2], verbose=True)</div>
+      <div class="concept-note">Output of chain1 becomes input of chain2. Use <code>SequentialChain</code> (non-simple) for multiple named I/O variables.</div>
+    </div>
+  </div>
+
+  <div id="tab-questions" class="tab-panel">
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">1</span>
+        <span class="q-title">Build a reusable PromptTemplate for blog post generation</span>
+        <span class="topic-tag">Prompts</span>
+        <span class="q-badge badge-easy">Easy</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Create a <code>PromptTemplate</code> that accepts a topic and tone, then formats a prompt asking the LLM to write a short blog intro.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.prompts import PromptTemplate
+
+template = """Write a 3-sentence blog introduction about {topic}.
+Use a {tone} tone.
+"""
+prompt = PromptTemplate(input_variables=["topic", "tone"], template=template)
+print(prompt.format(topic="AI ethics", tone="conversational"))</div></div>
+        <div class="q-hint">💡 Follow-up: What happens if you forget to include a variable in <code>input_variables</code>? Try it and observe the error.</div>
+        <button class="ask-btn" onclick="sendPrompt('In LangChain, what is the difference between PromptTemplate and ChatPromptTemplate, and when should I use each? ↗')">Ask Claude to compare PromptTemplate vs ChatPromptTemplate ↗</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">2</span>
+        <span class="q-title">Use ChatPromptTemplate with a system + human message</span>
+        <span class="topic-tag">Prompts</span>
+        <span class="q-badge badge-easy">Easy</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Build a <code>ChatPromptTemplate</code> that sets a persona via a system message and accepts a user question as a variable.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.prompts import ChatPromptTemplate
+
+chat_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a Python tutor who explains things using simple analogies."),
+    ("human", "{question}")
+])
+
+messages = chat_prompt.format_messages(question="What is a decorator?")
+# Pass messages to your chat model (e.g. ChatOpenAI)</div></div>
+        <div class="q-hint">💡 Follow-up: Add a placeholder for conversation history using <code>MessagesPlaceholder</code> — this is how you wire in memory later.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">3</span>
+        <span class="q-title">Build an LCEL chain with output parsing</span>
+        <span class="topic-tag">Chains</span>
+        <span class="q-badge badge-easy">Easy</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Use the pipe <code>|</code> operator to chain a <code>ChatPromptTemplate</code>, a chat model, and a <code>StrOutputParser</code> together.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from langchain.schema.output_parser import StrOutputParser
+
+prompt = ChatPromptTemplate.from_template("Summarize this in one sentence: {text}")
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+parser = StrOutputParser()
+
+chain = prompt | llm | parser
+result = chain.invoke({"text": "LangChain is a framework for building LLM applications."})
+print(result)</div></div>
+        <div class="q-hint">💡 Follow-up: Replace <code>StrOutputParser</code> with <code>JsonOutputParser</code> and modify the prompt to request JSON output. Notice how parsing changes.</div>
+        <button class="ask-btn" onclick="sendPrompt('Explain how LangChain LCEL streaming works and how it differs from invoke() ↗')">Ask Claude about LCEL streaming ↗</button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">4</span>
+        <span class="q-title">Create a SequentialChain: summarize then translate</span>
+        <span class="topic-tag">Chains</span>
+        <span class="q-badge badge-medium">Medium</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Build two chains: one that summarizes a passage, another that translates the summary into a target language. Connect them so output flows automatically.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.chains import LLMChain, SimpleSequentialChain
+from langchain.prompts import PromptTemplate
+
+summarize_prompt = PromptTemplate(input_variables=["text"], template="Summarize: {text}")
+translate_prompt = PromptTemplate(input_variables=["text"], template="Translate to French: {text}")
+
+chain1 = LLMChain(llm=llm, prompt=summarize_prompt)
+chain2 = LLMChain(llm=llm, prompt=translate_prompt)
+
+pipeline = SimpleSequentialChain(chains=[chain1, chain2], verbose=True)
+pipeline.run("LangChain is a framework...")</div></div>
+        <div class="q-hint">💡 Follow-up: Try with <code>SequentialChain</code> (non-simple) to pass both the original text AND the summary to the translation step, using named variables.</div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">5</span>
+        <span class="q-title">Add conversation memory to a chatbot</span>
+        <span class="topic-tag">Memory</span>
+        <span class="q-badge badge-medium">Medium</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Create a simple chatbot that remembers past turns in the same session using <code>ConversationBufferMemory</code>.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.chains import ConversationChain
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory()
+convo = ConversationChain(llm=llm, memory=memory, verbose=True)
+
+convo.predict(input="Hi, my name is Sara.")
+convo.predict(input="What is my name?")
+# Second call should correctly return "Sara"</div></div>
+        <div class="q-hint">💡 Follow-up: Inspect <code>memory.chat_memory.messages</code> to see what's stored. Then swap to <code>ConversationSummaryMemory</code> and observe how it compresses history.</div>
+        <button class="ask-btn" onclick="sendPrompt('What are the tradeoffs between ConversationBufferMemory, ConversationSummaryMemory, and ConversationWindowMemory in LangChain? ↗')">Ask Claude about memory types ↗</button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">6</span>
+        <span class="q-title">Wire memory into a ChatPromptTemplate via LCEL</span>
+        <span class="topic-tag">Memory</span>
+        <span class="q-badge badge-medium">Medium</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Use <code>MessagesPlaceholder</code> in a <code>ChatPromptTemplate</code> and manually pass conversation history into an LCEL chain.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import HumanMessage, AIMessage
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant."),
+    MessagesPlaceholder(variable_name="history"),
+    ("human", "{input}")
+])
+
+chain = prompt | llm | StrOutputParser()
+
+history = []
+user_input = "What's the capital of Japan?"
+response = chain.invoke({"input": user_input, "history": history})
+history.append(HumanMessage(content=user_input))
+history.append(AIMessage(content=response))</div></div>
+        <div class="q-hint">💡 Follow-up: Continue the conversation with "And what's the population there?" — the chain should reference Tokyo from the history.</div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">7</span>
+        <span class="q-title">Build an agent with a custom tool</span>
+        <span class="topic-tag">Agents</span>
+        <span class="q-badge badge-medium">Medium</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Create a custom Python function, wrap it as a LangChain <code>Tool</code>, and give an agent access to it.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.agents import initialize_agent, Tool, AgentType
+
+def word_count(text: str) -> str:
+    count = len(text.split())
+    return f"The text has {count} words."
+
+tools = [
+    Tool(
+        name="WordCounter",
+        func=word_count,
+        description="Counts the number of words in a given text. Input: a string of text."
+    )
+]
+
+agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)
+agent.run("Count the words in: 'The quick brown fox jumps over the lazy dog'")</div></div>
+        <div class="q-hint">💡 Follow-up: Deliberately write a vague tool description and observe how the agent mis-selects tools. Good descriptions are critical — the LLM reads them to decide what to call.</div>
+        <button class="ask-btn" onclick="sendPrompt('What is the ReAct pattern in LangChain agents, and how does Thought/Action/Observation work step by step? ↗')">Ask Claude about ReAct pattern ↗</button>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">8</span>
+        <span class="q-title">Build a simple RAG pipeline with FAISS</span>
+        <span class="topic-tag">Integration</span>
+        <span class="q-badge badge-hard">Hard</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Load a list of text documents, embed them into a FAISS vector store, and run a Q&A chain that retrieves relevant chunks before answering.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.vectorstores import FAISS
+from langchain_openai import OpenAIEmbeddings
+from langchain.chains import RetrievalQA
+from langchain.schema import Document
+
+docs = [
+    Document(page_content="LangChain supports LCEL for composable chains."),
+    Document(page_content="FAISS is a library for fast similarity search."),
+    Document(page_content="Agents use tools to complete multi-step tasks."),
+]
+
+embeddings = OpenAIEmbeddings()
+db = FAISS.from_documents(docs, embeddings)
+retriever = db.as_retriever(search_kwargs={"k": 2})
+
+qa_chain = RetrievalQA.from_chain_type(llm=llm, retriever=retriever)
+print(qa_chain.run("What does FAISS do?"))</div></div>
+        <div class="q-hint">💡 Follow-up: Use <code>return_source_documents=True</code> in <code>RetrievalQA</code> to see which chunks were retrieved. Then add a chunk that contradicts another — observe how the LLM handles conflicting context.</div>
+        <button class="ask-btn" onclick="sendPrompt('In LangChain RAG, what is the difference between stuff, map_reduce, and refine chain types in RetrievalQA? ↗')">Ask Claude about QA chain types ↗</button>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">9</span>
+        <span class="q-title">Use a JsonOutputParser to extract structured data</span>
+        <span class="topic-tag">Integration</span>
+        <span class="q-badge badge-hard">Hard</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Prompt the model to return JSON with specific fields (name, age, city), then parse the output into a Python dict automatically using LCEL.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.pydantic_v1 import BaseModel, Field
+
+class Person(BaseModel):
+    name: str = Field(description="full name")
+    age: int = Field(description="age in years")
+    city: str = Field(description="city of residence")
+
+parser = JsonOutputParser(pydantic_object=Person)
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "Extract structured information. Return valid JSON only."),
+    ("human", "{query}\n\n{format_instructions}")
+]).partial(format_instructions=parser.get_format_instructions())
+
+chain = prompt | llm | parser
+result = chain.invoke({"query": "John is 28 and lives in Berlin."})
+print(result)  # {'name': 'John', 'age': 28, 'city': 'Berlin'}</div></div>
+        <div class="q-hint">💡 Follow-up: Intentionally pass ambiguous text ("Someone in their 30s near London") and inspect how the model handles missing or uncertain fields.</div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-num">10</span>
+        <span class="q-title">Build a multi-tool agent with memory</span>
+        <span class="topic-tag">Agents + Memory</span>
+        <span class="q-badge badge-hard">Hard</span>
+        <i class="ti ti-chevron-down q-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="q-body">
+        <div class="q-section"><div class="q-section-label">Objective</div><div class="q-section-text">Create an agent with two tools (e.g. word counter and character counter) that also retains conversation history across turns.</div></div>
+        <div class="q-section"><div class="q-section-label">Expected Solution</div><div class="q-code">from langchain.agents import initialize_agent, Tool, AgentType
+from langchain.memory import ConversationBufferMemory
+
+def word_count(text): return str(len(text.split()))
+def char_count(text): return str(len(text))
+
+tools = [
+    Tool("WordCounter", word_count, "Counts words in text."),
+    Tool("CharCounter", char_count, "Counts characters in text."),
+]
+
+memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+
+agent = initialize_agent(
+    tools, llm,
+    agent=AgentType.CHAT_CONVERSATIONAL_REACT_DESCRIPTION,
+    memory=memory,
+    verbose=True
+)
+
+agent.run("Count the words in 'Hello world, how are you'")
+agent.run("Now count the characters in the same sentence.")</div></div>
+        <div class="q-hint">💡 Follow-up: Enable <code>verbose=True</code> and trace the agent's full Thought/Action/Observation loop across both turns. Can you spot where memory is injected into the prompt?</div>
+        <button class="ask-btn" onclick="sendPrompt('What are LangGraph and LangSmith, and how do they extend LangChain agents for production use? ↗')">Ask Claude about LangGraph + LangSmith ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleQ(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.q-chevron');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.q-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.q-chevron').forEach(c => c.style.transform = '');
+  if (!isOpen) {
+    body.classList.add('open');
+    chevron.style.transform = 'rotate(180deg)';
+  }
+}
+</script>

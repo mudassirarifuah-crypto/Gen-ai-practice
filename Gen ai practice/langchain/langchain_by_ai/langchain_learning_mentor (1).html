@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LangChain Learning Mentor — Master LLM Development</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============ CUSTOM PROPERTIES ============ */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --text-display: 32px;
+  --text-h1: 24px;
+  --text-h2: 20px;
+  --text-h3: 16px;
+  --text-body: 15px;
+  --text-small: 13px;
+  --text-code: 13px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+  --color-bg: #F5F6FA;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F8F9FD;
+  --color-border: #E2E5ED;
+  --color-border-light: #EFF1F5;
+  --color-text-primary: #0C0E15;
+  --color-text-secondary: #4B5068;
+  --color-text-muted: #9096AD;
+  --color-primary: #6C47FF;
+  --color-primary-hover: #5B35EE;
+  --color-primary-light: rgba(108,71,255,0.08);
+  --color-primary-border: rgba(108,71,255,0.18);
+  --color-accent: #14B8A6;
+  --color-accent-light: rgba(20,184,166,0.08);
+  --color-accent-border: rgba(20,184,166,0.18);
+  --color-success: #10B981;
+  --color-success-light: rgba(16,185,129,0.08);
+  --color-success-border: rgba(16,185,129,0.18);
+  --color-warning: #F59E0B;
+  --color-warning-light: rgba(245,158,11,0.08);
+  --color-warning-border: rgba(245,158,11,0.18);
+  --color-danger: #EF4444;
+  --color-danger-light: rgba(239,68,68,0.08);
+  --color-danger-border: rgba(239,68,68,0.18);
+  --color-info: #3B82F6;
+  --color-info-light: rgba(59,130,246,0.08);
+  --color-code-bg: #0F1117;
+  --color-code-text: #E2E8F0;
+  --color-code-line: rgba(255,255,255,0.06);
+  --color-overlay: rgba(0,0,0,0.3);
+}
+
+[data-theme='dark'] {
+  --color-bg: #0C0E15;
+  --color-surface: #161822;
+  --color-surface-hover: #1C1E2B;
+  --color-border: #282B3A;
+  --color-border-light: #1F2230;
+  --color-text-primary: #EEF0F6;
+  --color-text-secondary: #949AB2;
+  --color-text-muted: #5D6380;
+  --color-primary: #7C5CFF;
+  --color-primary-hover: #8E72FF;
+  --color-primary-light: rgba(124,92,255,0.12);
+  --color-primary-border: rgba(124,92,255,0.25);
+  --color-accent: #2DD4BF;
+  --color-accent-light: rgba(45,212,191,0.12);
+  --color-accent-border: rgba(45,212,191,0.25);
+  --color-success: #34D399;
+  --color-success-light: rgba(52,211,153,0.12);
+  --color-success-border: rgba(52,211,153,0.25);
+  --color-warning: #FBBF24;
+  --color-warning-light: rgba(251,191,36,0.12);
+  --color-warning-border: rgba(251,191,36,0.25);
+  --color-danger: #F87171;
+  --color-danger-light: rgba(248,113,113,0.12);
+  --color-danger-border: rgba(248,113,113,0.25);
+  --color-info: #60A5FA;
+  --color-info-light: rgba(96,165,250,0.12);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.4);
+  --color-overlay: rgba(0,0,0,0.5);
+}
+
+/* ============ RESET ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  font-size:var(--text-body);
+  line-height:1.6;
+  color:var(--color-text-primary);
+  background:var(--color-bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background 0.3s,color 0.3s;
+}
+img{max-width:100%;display:block}
+a{color:var(--color-primary);text-decoration:none}
+a:hover{color:var(--color-primary-hover)}
+code{font-family:var(--font-mono);font-size:var(--text-code)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;border-radius:var(--radius-sm)}
+::selection{background:var(--color-primary-light)}
+
+/* ============ LAYOUT ============ */
+.container{max-width:780px;margin:0 auto;padding:var(--space-4) var(--space-3)}
+
+/* ============ THEME TOGGLE ============ */
+.theme-toggle{
+  position:fixed;top:16px;right:16px;z-index:100;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--color-border);
+  background:var(--color-surface);
+  color:var(--color-text-secondary);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;box-shadow:var(--shadow-sm);
+}
+.theme-toggle:hover{background:var(--color-surface-hover);color:var(--color-text-primary);box-shadow:var(--shadow-md)}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .sun-icon{display:none}
+.theme-toggle .moon-icon{display:block}
+[data-theme='dark'] .theme-toggle .sun-icon{display:block}
+[data-theme='dark'] .theme-toggle .moon-icon{display:none}
+
+/* ============ HEADER ============ */
+.page-header{padding:var(--space-5) 0 var(--space-4);text-align:center}
+.page-header h1{font-size:var(--text-h1);font-weight:600;letter-spacing:-0.02em;color:var(--color-text-primary)}
+.page-header p{font-size:var(--text-body);color:var(--color-text-secondary);margin-top:var(--space-1);max-width:560px;margin-left:auto;margin-right:auto}
+.page-header .logo-icon{
+  width:48px;height:48px;border-radius:var(--radius-lg);
+  background:var(--color-primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto var(--space-2);font-size:22px;font-weight:600;font-family:var(--font-mono);
+  box-shadow:0 4px 14px rgba(108,71,255,0.25);
+}
+
+/* ============ TABS ============ */
+.tab-nav{
+  display:flex;gap:var(--space-1);padding:var(--space-1);
+  background:var(--color-surface);border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);margin-bottom:var(--space-4);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.tab-btn{
+  flex:1;white-space:nowrap;
+  padding:var(--space-1) var(--space-2);
+  border:none;border-radius:var(--radius-md);
+  font-family:var(--font-sans);font-size:var(--text-small);
+  font-weight:500;color:var(--color-text-secondary);
+  background:transparent;cursor:pointer;
+  transition:all 0.2s ease;
+}
+.tab-btn:hover{background:var(--color-primary-light);color:var(--color-primary)}
+.tab-btn:focus-visible{outline-offset:-2px}
+.tab-btn.active{
+  background:var(--color-primary);color:#fff;
+  box-shadow:0 2px 8px rgba(108,71,255,0.25);
+}
+.tab-panel{display:none;animation:tabFade 0.25s ease}
+.tab-panel.active{display:block}
+@keyframes tabFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ SECTION CARDS ============ */
+.section-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-3);
+  margin-bottom:var(--space-3);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow 0.2s;
+}
+.section-card:hover{box-shadow:var(--shadow-md)}
+.section-title{
+  font-size:var(--text-h2);font-weight:600;
+  color:var(--color-text-primary);margin-bottom:var(--space-2);
+  letter-spacing:-0.01em;
+}
+
+/* ============ LECTURE CARDS ============ */
+.lecture-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  margin-bottom:var(--space-2);
+  overflow:hidden;
+  transition:box-shadow 0.2s;
+}
+.lecture-card:hover{box-shadow:var(--shadow-sm)}
+.lecture-card.open{border-color:var(--color-primary-border)}
+.lecture-card.open .lecture-header{border-bottom-color:var(--color-primary-border)}
+.lecture-header{
+  display:flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  cursor:pointer;user-select:none;
+  transition:background 0.15s;
+  border-bottom:1px solid transparent;
+}
+.lecture-header:hover{background:var(--color-surface-hover)}
+.lecture-number{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--color-primary-light);color:var(--color-primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:var(--text-small);font-weight:600;
+  flex-shrink:0;
+}
+.lecture-title{font-size:var(--text-h3);font-weight:500;color:var(--color-text-primary);flex:1}
+.lecture-chevron{
+  color:var(--color-text-muted);flex-shrink:0;
+  transition:transform 0.3s ease;
+  line-height:0;
+}
+.lecture-chevron svg{width:20px;height:20px}
+.lecture-card.open .lecture-chevron{transform:rotate(180deg)}
+.lecture-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease;
+}
+.lecture-body-inner{padding:0 var(--space-3) var(--space-3)}
+.lecture-description{font-size:var(--text-body);color:var(--color-text-secondary);line-height:1.7;margin-bottom:var(--space-2)}
+.lecture-code{
+  font-family:var(--font-mono);font-size:var(--text-code);
+  color:var(--color-code-text);background:var(--color-code-bg);
+  border-radius:var(--radius-md);padding:var(--space-2);
+  white-space:pre-wrap;word-break:break-all;
+  line-height:1.65;margin-bottom:var(--space-2);
+  border:1px solid var(--color-code-line);
+}
+
+/* ============ HINDI EXPLANATION BLOCK ============ */
+.hindi-block{
+  background:var(--color-primary-light);
+  border-left:4px solid var(--color-primary);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:var(--space-2) var(--space-2) var(--space-2) var(--space-2);
+  margin-top:var(--space-1);margin-bottom:var(--space-1);
+  font-size:var(--text-small);color:var(--color-text-secondary);
+  line-height:1.7;
+}
+.hindi-block::before{
+  content:'Hinglish';display:block;
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.05em;color:var(--color-primary);margin-bottom:4px;
+}
+
+/* ============ TIP / WARNING BLOCKS ============ */
+.tip-block{
+  background:var(--color-success-light);
+  border-left:4px solid var(--color-success);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:var(--space-2);margin-top:var(--space-1);margin-bottom:var(--space-1);
+  font-size:var(--text-small);color:var(--color-text-secondary);line-height:1.7;
+}
+.tip-block::before{
+  content:'\1F4A1 Tip';display:block;
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.05em;color:var(--color-success);margin-bottom:4px;
+}
+.warn-block{
+  background:var(--color-danger-light);
+  border-left:4px solid var(--color-danger);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  padding:var(--space-2);margin-top:var(--space-1);margin-bottom:var(--space-1);
+  font-size:var(--text-small);color:var(--color-text-secondary);line-height:1.7;
+}
+.warn-block::before{
+  content:'\26A0\FE0F Warning';display:block;
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.05em;color:var(--color-danger);margin-bottom:4px;
+}
+
+/* ============ BADGES ============ */
+.badge{
+  display:inline-flex;align-items:center;
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.04em;
+  padding:2px var(--space-1);border-radius:var(--radius-sm);
+  line-height:1.4;
+}
+.badge-easy{background:var(--color-success-light);color:var(--color-success)}
+.badge-medium{background:var(--color-warning-light);color:var(--color-warning)}
+.badge-hard{background:var(--color-danger-light);color:var(--color-danger)}
+.badge-prompt{background:var(--color-info-light);color:var(--color-info)}
+.badge-chain{background:var(--color-primary-light);color:var(--color-primary)}
+.badge-memory{background:var(--color-accent-light);color:var(--color-accent)}
+.badge-agent{background:var(--color-warning-light);color:var(--color-warning)}
+.badge-integration{background:rgba(236,72,153,0.08);color:#EC4899}
+.badge-model{background:rgba(139,92,246,0.08);color:#8B5CF6}
+
+/* ============ TOPIC TAGS ============ */
+.topic-tag{
+  display:inline-flex;align-items:center;
+  font-size:11px;font-weight:500;
+  padding:2px var(--space-1);border-radius:var(--radius-full);
+  line-height:1.4;
+}
+.topic-tag-prompts{background:rgba(59,130,246,0.1);color:var(--color-info)}
+.topic-tag-chains{background:var(--color-primary-light);color:var(--color-primary)}
+.topic-tag-memory{background:var(--color-accent-light);color:var(--color-accent)}
+.topic-tag-agents{background:var(--color-warning-light);color:var(--color-warning)}
+.topic-tag-integration{background:rgba(236,72,153,0.08);color:#EC4899}
+.topic-tag-models{background:rgba(139,92,246,0.08);color:#8B5CF6}
+
+/* ============ EXERCISE ACCORDION ============ */
+.ex-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  margin-bottom:var(--space-2);
+  overflow:hidden;
+  transition:box-shadow 0.2s;
+}
+.ex-card:hover{box-shadow:var(--shadow-sm)}
+.ex-card.open{border-color:var(--color-primary-border)}
+.ex-header{
+  display:flex;align-items:center;gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  cursor:pointer;user-select:none;
+  transition:background 0.15s;
+}
+.ex-header:hover{background:var(--color-surface-hover)}
+.ex-number{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--color-primary-light);color:var(--color-primary);
+  display:flex;align-items:center;justify-content:center;
+  font-size:var(--text-small);font-weight:600;flex-shrink:0;
+}
+.ex-title{font-size:var(--text-h3);font-weight:500;color:var(--color-text-primary);flex:1}
+.ex-chevron{
+  color:var(--color-text-muted);flex-shrink:0;
+  transition:transform 0.3s ease;line-height:0;
+}
+.ex-chevron svg{width:20px;height:20px}
+.ex-card.open .ex-chevron{transform:rotate(180deg)}
+.ex-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease}
+.ex-body-inner{padding:0 var(--space-3) var(--space-3)}
+.ex-section{margin-top:var(--space-2)}
+.ex-section-label{
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.05em;color:var(--color-text-muted);margin-bottom:var(--space-1);
+}
+.ex-section-text{font-size:var(--text-body);color:var(--color-text-secondary);line-height:1.7}
+.ex-code{
+  font-family:var(--font-mono);font-size:var(--text-code);
+  color:var(--color-code-text);background:var(--color-code-bg);
+  border-radius:var(--radius-md);padding:var(--space-2);
+  white-space:pre-wrap;word-break:break-all;
+  line-height:1.65;margin-top:var(--space-1);
+  border:1px solid var(--color-code-line);
+}
+.ex-hint{background:var(--color-accent-light);border-left:4px solid var(--color-accent);border-radius:0 var(--radius-md) var(--radius-md) 0;padding:var(--space-2);margin-top:var(--space-2);font-size:var(--text-small);color:var(--color-text-secondary)}
+.ask-btn{
+  margin-top:var(--space-2);
+  font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;
+  background:transparent;border:1px solid var(--color-border);
+  border-radius:var(--radius-md);padding:var(--space-1) var(--space-2);
+  cursor:pointer;color:var(--color-text-secondary);
+  transition:all 0.15s;
+}
+.ask-btn:hover{background:var(--color-primary-light);border-color:var(--color-primary);color:var(--color-primary)}
+
+/* ============ FUNCTION GRID ============ */
+.fn-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);
+}
+.fn-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-2);
+  transition:all 0.2s;
+}
+.fn-card:hover{box-shadow:var(--shadow-md);border-color:var(--color-primary-border);transform:translateY(-1px)}
+.fn-card-top{display:flex;align-items:flex-start;gap:var(--space-2);margin-bottom:var(--space-1)}
+.fn-icon{
+  width:36px;height:36px;border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;
+  flex-shrink:0;
+}
+.fn-icon-prompts{background:var(--color-info-light);color:var(--color-info)}
+.fn-icon-chains{background:var(--color-primary-light);color:var(--color-primary)}
+.fn-icon-memory{background:var(--color-accent-light);color:var(--color-accent)}
+.fn-icon-agents{background:var(--color-warning-light);color:var(--color-warning)}
+.fn-icon-integration{background:rgba(236,72,153,0.08);color:#EC4899}
+.fn-icon-models{background:rgba(139,92,246,0.08);color:#8B5CF6}
+.fn-name{font-family:var(--font-mono);font-size:var(--text-small);font-weight:500;color:var(--color-text-primary);word-break:break-all}
+.fn-name code{font-size:inherit;color:inherit}
+.fn-badge{margin-left:auto;flex-shrink:0}
+.fn-desc{font-size:var(--text-small);color:var(--color-text-secondary);line-height:1.6;margin-bottom:var(--space-1)}
+.fn-hindi{font-size:12px;color:var(--color-text-muted);font-style:italic;line-height:1.5}
+
+/* ============ SUMMARY SECTION ============ */
+.summary-header{text-align:center;margin-bottom:var(--space-4)}
+.summary-header h2{font-size:var(--text-h1);font-weight:600;color:var(--color-text-primary);margin-bottom:var(--space-1)}
+.summary-header p{color:var(--color-text-secondary);max-width:520px;margin:0 auto}
+.step-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.step-item{
+  display:flex;gap:var(--space-3);
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-3);
+  position:relative;
+  transition:box-shadow 0.2s;
+}
+.step-item:hover{box-shadow:var(--shadow-md)}
+.step-number{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--color-primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:var(--text-h3);flex-shrink:0;
+  box-shadow:0 2px 8px rgba(108,71,255,0.3);
+}
+.step-content{flex:1}
+.step-title{font-size:var(--text-h3);font-weight:600;color:var(--color-text-primary);margin-bottom:4px}
+.step-subtitle{font-size:var(--text-small);color:var(--color-text-secondary);line-height:1.6}
+.step-hindi{font-size:var(--text-small);color:var(--color-text-muted);font-style:italic;margin-top:var(--space-1);line-height:1.6;padding-top:var(--space-1);border-top:1px solid var(--color-border-light)}
+
+.master-tip{
+  margin-top:var(--space-4);
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-3);
+  position:relative;
+  box-shadow:0 0 0 1px var(--color-primary-border),0 4px 20px rgba(108,71,255,0.1);
+}
+.master-tip-title{font-size:var(--text-h3);font-weight:600;color:var(--color-primary);margin-bottom:var(--space-1)}
+.master-tip-text{font-size:var(--text-body);color:var(--color-text-secondary);line-height:1.7}
+.master-tip-text code{background:var(--color-primary-light);color:var(--color-primary);padding:1px 6px;border-radius:4px;font-size:var(--text-small)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:640px){
+  .container{padding:var(--space-3) var(--space-2)}
+  .page-header h1{font-size:20px}
+  .tab-nav{gap:4px;padding:6px}
+  .tab-btn{font-size:12px;padding:6px 12px}
+  .fn-grid{grid-template-columns:1fr}
+  .lecture-header,.ex-header{padding:var(--space-2)}
+  .lecture-body-inner,.ex-body-inner{padding:0 var(--space-2) var(--space-2)}
+  .lecture-title,.ex-title{font-size:14px}
+  .step-item{padding:var(--space-2)}
+  .theme-toggle{top:8px;right:8px;width:36px;height:36px}
+}
+@media(min-width:641px)and(max-width:1024px){
+  .fn-grid{gap:var(--space-2)}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ THEME TOGGLE ============ -->
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" title="Toggle light / dark mode">
+  <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+
+<!-- ============ PAGE HEADER ============ -->
+<div class="container">
+  <header class="page-header">
+    <div class="logo-icon">LC</div>
+    <h1>LangChain Learning Mentor</h1>
+    <p>Master LLM application development with LangChain — from PromptTemplate to production-ready agents</p>
+  </header>
+
+  <!-- ============ TAB NAVIGATION ============ -->
+  <nav class="tab-nav" role="tablist" aria-label="Learning sections">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-lectures" onclick="switchTab('lectures',this)">Lectures</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-exercises" onclick="switchTab('exercises',this)">Exercises</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-functions" onclick="switchTab('functions',this)">Functions</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-summary" onclick="switchTab('summary',this)">Summary</button>
+  </nav>
+
+  <!-- ================================================================ -->
+  <!-- TAB 1: LECTURES -->
+  <!-- ================================================================ -->
+  <div id="panel-lectures" class="tab-panel active" role="tabpanel">
+
+    <div class="lecture-card" data-lecture="1">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">1</span>
+        <span class="lecture-title">PromptTemplate — Dynamic Prompt Building</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Core building block for creating dynamic prompts. Variables go in curly braces; always declare them in <code>input_variables</code>.</div>
+          <div class="lecture-code">from langchain.prompts import PromptTemplate
+pt = PromptTemplate(input_variables=["topic"], template="Explain {topic} simply.")</div>
+          <div class="hindi-block">Prompt template LangChain ki sabse buniyadi building block hai. Yeh aapko dynamic prompt banane ki anumati deta hai jahaan aap variables ko curly braces {} mein daal sakte hain. <code>input_variables</code> mein saare variables ko ghoshit karna anivary hai, anyatha LangChain error throw karega.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="2">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">2</span>
+        <span class="lecture-title">ChatPromptTemplate — Multi-Role Messages</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">For chat models. Separates system and human roles explicitly, with an optional <code>MessagesPlaceholder</code> for conversation history.</div>
+          <div class="lecture-code">from langchain.prompts import ChatPromptTemplate
+chat_pt = ChatPromptTemplate.from_messages([
+  ("system", "You are a helpful assistant."),
+  ("human", "{question}")
+])</div>
+          <div class="hindi-block">ChatPromptTemplate chat model ke liye design kiya gaya hai. Ismein system aur human roles ko alag-alag define kiya ja sakta hai. <code>from_messages()</code> method tuples ki list leta hai jahaan pehla element role aur doosra content hota hai. Yeh chat-aadharit application ke liye aadarsh hai.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="3">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">3</span>
+        <span class="lecture-title">LLMChain &amp; LCEL — Classic vs Modern Pipelines</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Combine prompt + model. Classic <code>LLMChain</code> uses <code>run()</code> / <code>invoke()</code>; modern LCEL uses the pipe <code>|</code> operator for composable, streamable pipelines.</div>
+          <div class="lecture-code"># Classic
+from langchain.chains import LLMChain
+chain = LLMChain(llm=llm, prompt=pt)
+result = chain.run(topic="neural networks")
+
+# LCEL (modern, preferred)
+chain = prompt | llm | StrOutputParser()
+chain.invoke({"question": "What is RAG?"})</div>
+          <div class="hindi-block">LLMChain classic tarika hai jo prompt aur model ko jodta hai. LCEL yani LangChain Expression Language naya aur behtar tarika hai jahaan <code>|</code> pipe operator ka upyog karke chain banayi jaati hai. LCEL streaming aur composition ko support karta hai, isliye naye code mein ise prathmikta di jani chahiye.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="4">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">4</span>
+        <span class="lecture-title">Conversation Memory — Buffer, Summary &amp; Window</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Store full conversation history. Use <code>ConversationBufferMemory</code> for simple recall, <code>ConversationSummaryMemory</code> to compress long chats, or <code>ConversationBufferWindowMemory</code> for sliding windows.</div>
+          <div class="lecture-code">from langchain.memory import ConversationBufferMemory
+from langchain.chains import ConversationChain
+memory = ConversationBufferMemory()
+chain = ConversationChain(llm=llm, memory=memory)</div>
+          <div class="hindi-block">Memory LangChain ki wah kshamta hai jo model ko pichli baatcheet yaad rakhne mein madad karti hai. <code>ConversationBufferMemory</code> poori history store karta hai jabki <code>ConversationSummaryMemory</code> lambi baatcheet ko sanshep mein badal deta hai, jisse token ki bachat hoti hai.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="5">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">5</span>
+        <span class="lecture-title">Tools &amp; Agents — Runtime Decision Making</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Agents decide which tool to use at runtime. The <code>description</code> field is critical — it tells the LLM when to pick the tool. Uses the ReAct (Thought/Action/Observation) pattern.</div>
+          <div class="lecture-code">from langchain.agents import initialize_agent, Tool
+tools = [Tool(name="Search", func=search.run, description="...")]
+agent = initialize_agent(tools, llm, agent="zero-shot-react-description")</div>
+          <div class="hindi-block">Agent LangChain ki sabse shaktishali visheshta hai jo runtime par nirnay le sakta hai ki kaun-sa tool istemal karna hai. <code>description</code> field mahatvpurn hai kyunki LLM isi ko padhkar tay karta hai ki kab kis tool ko call karna hai. ReAct pattern mein Thought → Action → Observation ka chakra chalta hai.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="6">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">6</span>
+        <span class="lecture-title">VectorStore Retriever — RAG Pipeline</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Backbone of Retrieval-Augmented Generation. Embed documents, store in FAISS, retrieve relevant chunks, and answer via <code>RetrievalQA</code> or LCEL.</div>
+          <div class="lecture-code">from langchain.vectorstores import FAISS
+db = FAISS.from_documents(docs, embeddings)
+retriever = db.as_retriever(search_kwargs={"k": 3})</div>
+          <div class="hindi-block">RAG yani Retrieval-Augmented Generation, LangChain ki sabse lokpriya upyogitaon mein se ek hai. Ismein documents ko embed karke vector database mein store kiya jaata hai, phir prashn ke aadhaar par prasangik chunks ko retrieve karke LLM ko bheja jaata hai. Yeh gyaan-aadharit Q&A system ke liye aadarsh hai.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lecture-card" data-lecture="7">
+      <div class="lecture-header" onclick="toggleLecture(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleLecture(this)">
+        <span class="lecture-number">7</span>
+        <span class="lecture-title">SequentialChain — Multi-Step Pipelines</span>
+        <span class="lecture-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="lecture-body">
+        <div class="lecture-body-inner">
+          <div class="lecture-description">Output of chain1 becomes input of chain2. Use <code>SimpleSequentialChain</code> for single I/O or <code>SequentialChain</code> for multiple named variables.</div>
+          <div class="lecture-code">from langchain.chains import SimpleSequentialChain
+chain = SimpleSequentialChain(chains=[chain1, chain2], verbose=True)</div>
+          <div class="hindi-block">SequentialChain aapko kai chains ko ek kram mein jodne ki anumati deta hai, jahaan pehli chain ka output doosri chain ka input banta hai. <code>SimpleSequentialChain</code> single input/output ke liye hai jabki <code>SequentialChain</code> (non-simple) ek saath kai named variables ko sambhal sakta hai.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- TAB 2: EXERCISES -->
+  <!-- ================================================================ -->
+  <div id="panel-exercises" class="tab-panel" role="tabpanel">
+
+    <!-- EX 1 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">1</span>
+        <span class="ex-title">Build a reusable PromptTemplate for blog post generation</span>
+        <span class="topic-tag topic-tag-prompts">Prompts</span>
+        <span class="badge badge-easy">Easy</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Create a <code>PromptTemplate</code> that accepts a topic and tone, then formats a prompt asking the LLM to write a short blog intro.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.prompts import PromptTemplate
+
+template = """Write a 3-sentence blog introduction about {topic}.
+Use a {tone} tone.
+"""
+prompt = PromptTemplate(input_variables=["topic", "tone"], template=template)
+print(prompt.format(topic="AI ethics", tone="conversational"))</div>
+          </div>
+          <div class="ex-hint">Follow-up: What happens if you forget to include a variable in <code>input_variables</code>? Try it and observe the error.</div>
+          <button class="ask-btn" onclick="sendPrompt('In LangChain, what is the difference between PromptTemplate and ChatPromptTemplate, and when should I use each?')">Ask about PromptTemplate vs ChatPromptTemplate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 2 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">2</span>
+        <span class="ex-title">Use ChatPromptTemplate with a system + human message</span>
+        <span class="topic-tag topic-tag-prompts">Prompts</span>
+        <span class="badge badge-easy">Easy</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Build a <code>ChatPromptTemplate</code> that sets a persona via a system message and accepts a user question as a variable.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.prompts import ChatPromptTemplate
+
+chat_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a Python tutor who explains things using simple analogies."),
+    ("human", "{question}")
+])
+
+messages = chat_prompt.format_messages(question="What is a decorator?")
+# Pass messages to your chat model (e.g. ChatOpenAI)</div>
+          </div>
+          <div class="ex-hint">Follow-up: Add a placeholder for conversation history using <code>MessagesPlaceholder</code> — this is how you wire in memory later.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 3 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">3</span>
+        <span class="ex-title">Build an LCEL chain with output parsing</span>
+        <span class="topic-tag topic-tag-chains">Chains</span>
+        <span class="badge badge-easy">Easy</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Use the pipe <code>|</code> operator to chain a <code>ChatPromptTemplate</code>, a chat model, and a <code>StrOutputParser</code> together.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.prompts import ChatPromptTemplate
+from langchain_openai import ChatOpenAI
+from langchain.schema.output_parser import StrOutputParser
+
+prompt = ChatPromptTemplate.from_template("Summarize this in one sentence: {text}")
+llm = ChatOpenAI(model="gpt-3.5-turbo")
+parser = StrOutputParser()
+
+chain = prompt | llm | parser
+result = chain.invoke({"text": "LangChain is a framework for building LLM applications."})
+print(result)</div>
+          </div>
+          <div class="ex-hint">Follow-up: Replace <code>StrOutputParser</code> with <code>JsonOutputParser</code> and modify the prompt to request JSON output. Notice how parsing changes.</div>
+          <button class="ask-btn" onclick="sendPrompt('Explain how LangChain LCEL streaming works and how it differs from invoke()')">Ask about LCEL streaming</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 4 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">4</span>
+        <span class="ex-title">Create a SequentialChain: summarize then translate</span>
+        <span class="topic-tag topic-tag-chains">Chains</span>
+        <span class="badge badge-medium">Medium</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Build two chains: one that summarizes a passage, another that translates the summary into a target language. Connect them so output flows automatically.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.chains import LLMChain, SimpleSequentialChain
+from langchain.prompts import PromptTemplate
+
+summarize_prompt = PromptTemplate(input_variables=["text"], template="Summarize: {text}")
+translate_prompt = PromptTemplate(input_variables=["text"], template="Translate to French: {text}")
+
+chain1 = LLMChain(llm=llm, prompt=summarize_prompt)
+chain2 = LLMChain(llm=llm, prompt=translate_prompt)
+
+pipeline = SimpleSequentialChain(chains=[chain1, chain2], verbose=True)
+pipeline.run("LangChain is a framework...")</div>
+          </div>
+          <div class="ex-hint">Follow-up: Try with <code>SequentialChain</code> (non-simple) to pass both the original text AND the summary to the translation step, using named variables.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 5 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">5</span>
+        <span class="ex-title">Add conversation memory to a chatbot</span>
+        <span class="topic-tag topic-tag-memory">Memory</span>
+        <span class="badge badge-medium">Medium</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Create a simple chatbot that remembers past turns in the same session using <code>ConversationBufferMemory</code>.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.chains import ConversationChain
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory()
+convo = ConversationChain(llm=llm, memory=memory, verbose=True)
+
+convo.predict(input="Hi, my name is Sara.")
+convo.predict(input="What is my name?")
+# Second call should correctly return "Sara"</div>
+          </div>
+          <div class="ex-hint">Follow-up: Inspect <code>memory.chat_memory.messages</code> to see what's stored. Then swap to <code>ConversationSummaryMemory</code> and observe how it compresses history.</div>
+          <button class="ask-btn" onclick="sendPrompt('What are the tradeoffs between ConversationBufferMemory, ConversationSummaryMemory, and ConversationWindowMemory in LangChain?')">Ask about memory types</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 6 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">6</span>
+        <span class="ex-title">Wire memory into a ChatPromptTemplate via LCEL</span>
+        <span class="topic-tag topic-tag-memory">Memory</span>
+        <span class="badge badge-medium">Medium</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Use <code>MessagesPlaceholder</code> in a <code>ChatPromptTemplate</code> and manually pass conversation history into an LCEL chain.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.messages import HumanMessage, AIMessage
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant."),
+    MessagesPlaceholder(variable_name="history"),
+    ("human", "{input}")
+])
+
+chain = prompt | llm | StrOutputParser()
+
+history = []
+user_input = "What's the capital of Japan?"
+response = chain.invoke({"input": user_input, "history": history})
+history.append(HumanMessage(content=user_input))
+history.append(AIMessage(content=response))</div>
+          </div>
+          <div class="ex-hint">Follow-up: Continue the conversation with "And what's the population there?" — the chain should reference Tokyo from the history.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 7 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">7</span>
+        <span class="ex-title">Build an agent with a custom tool</span>
+        <span class="topic-tag topic-tag-agents">Agents</span>
+        <span class="badge badge-medium">Medium</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Create a custom Python function, wrap it as a LangChain <code>Tool</code>, and give an agent access to it.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.agents import initialize_agent, Tool, AgentType
+
+def word_count(text: str) -> str:
+    count = len(text.split())
+    return f"The text has {count} words."
+
+tools = [
+    Tool(
+        name="WordCounter",
+        func=word_count,
+        description="Counts the number of words in a given text. Input: a string of text."
+    )
+]
+
+agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)
+agent.run("Count the words in: 'The quick brown fox jumps over the lazy dog'")</div>
+          </div>
+          <div class="ex-hint">Follow-up: Deliberately write a vague tool description and observe how the agent mis-selects tools. Good descriptions are critical — the LLM reads them to decide what to call.</div>
+          <button class="ask-btn" onclick="sendPrompt('What is the ReAct pattern in LangChain agents, and how does Thought/Action/Observation work step by step?')">Ask about ReAct pattern</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 8 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">8</span>
+        <span class="ex-title">Build a simple RAG pipeline with FAISS</span>
+        <span class="topic-tag topic-tag-integration">Integration</span>
+        <span class="badge badge-hard">Hard</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Load a list of text documents, embed them into a FAISS vector store, and run a Q&A chain that retrieves relevant chunks before answering.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.vectorstores import FAISS
+from langchain_openai import OpenAIEmbeddings
+from langchain.chains import RetrievalQA
+from langchain.schema import Document
+
+docs = [
+    Document(page_content="LangChain supports LCEL for composable chains."),
+    Document(page_content="FAISS is a library for fast similarity search."),
+    Document(page_content="Agents use tools to complete multi-step tasks."),
+]
+
+embeddings = OpenAIEmbeddings()
+db = FAISS.from_documents(docs, embeddings)
+retriever = db.as_retriever(search_kwargs={"k": 2})
+
+qa_chain = RetrievalQA.from_chain_type(llm=llm, retriever=retriever)
+print(qa_chain.run("What does FAISS do?"))</div>
+          </div>
+          <div class="ex-hint">Follow-up: Use <code>return_source_documents=True</code> in <code>RetrievalQA</code> to see which chunks were retrieved. Then add a chunk that contradicts another — observe how the LLM handles conflicting context.</div>
+          <button class="ask-btn" onclick="sendPrompt('In LangChain RAG, what is the difference between stuff, map_reduce, and refine chain types in RetrievalQA?')">Ask about QA chain types</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 9 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">9</span>
+        <span class="ex-title">Use a JsonOutputParser to extract structured data</span>
+        <span class="topic-tag topic-tag-integration">Integration</span>
+        <span class="badge badge-hard">Hard</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Prompt the model to return JSON with specific fields (name, age, city), then parse the output into a Python dict automatically using LCEL.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.pydantic_v1 import BaseModel, Field
+
+class Person(BaseModel):
+    name: str = Field(description="full name")
+    age: int = Field(description="age in years")
+    city: str = Field(description="city of residence")
+
+parser = JsonOutputParser(pydantic_object=Person)
+
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "Extract structured information. Return valid JSON only."),
+    ("human", "{query}\n\n{format_instructions}")
+]).partial(format_instructions=parser.get_format_instructions())
+
+chain = prompt | llm | parser
+result = chain.invoke({"query": "John is 28 and lives in Berlin."})
+print(result)  # {'name': 'John', 'age': 28, 'city': 'Berlin'}</div>
+          </div>
+          <div class="ex-hint">Follow-up: Intentionally pass ambiguous text ("Someone in their 30s near London") and inspect how the model handles missing or uncertain fields.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EX 10 -->
+    <div class="ex-card">
+      <div class="ex-header" onclick="toggleExercise(this)" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')toggleExercise(this)">
+        <span class="ex-number">10</span>
+        <span class="ex-title">Build a multi-tool agent with memory</span>
+        <span class="topic-tag topic-tag-agents">Agents + Memory</span>
+        <span class="badge badge-hard">Hard</span>
+        <span class="ex-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-body-inner">
+          <div class="ex-section">
+            <div class="ex-section-label">Objective</div>
+            <div class="ex-section-text">Create an agent with two tools (e.g. word counter and character counter) that also retains conversation history across turns.</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-label">Expected Solution</div>
+            <div class="ex-code">from langchain.agents import initialize_agent, Tool, AgentType
+from langchain.memory import ConversationBufferMemory
+
+def word_count(text): return str(len(text.split()))
+def char_count(text): return str(len(text))
+
+tools = [
+    Tool("WordCounter", word_count, "Counts words in text."),
+    Tool("CharCounter", char_count, "Counts characters in text."),
+]
+
+memory = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+
+agent = initialize_agent(
+    tools, llm,
+    agent=AgentType.CHAT_CONVERSATIONAL_REACT_DESCRIPTION,
+    memory=memory,
+    verbose=True
+)
+
+agent.run("Count the words in 'Hello world, how are you'")
+agent.run("Now count the characters in the same sentence.")</div>
+          </div>
+          <div class="ex-hint">Follow-up: Enable <code>verbose=True</code> and trace the agent's full Thought/Action/Observation loop across both turns. Can you spot where memory is injected into the prompt?</div>
+          <button class="ask-btn" onclick="sendPrompt('What are LangGraph and LangSmith, and how do they extend LangChain agents for production use?')">Ask about LangGraph + LangSmith</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- TAB 3: FUNCTIONS -->
+  <!-- ================================================================ -->
+  <div id="panel-functions" class="tab-panel" role="tabpanel">
+
+    <p style="color:var(--color-text-secondary);margin-bottom:var(--space-3);font-size:var(--text-small);">Quick-reference cards for every LangChain class and function covered in this guide.</p>
+
+    <div class="fn-grid">
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-prompts">PT</span>
+          <div><div class="fn-name">PromptTemplate</div></div>
+          <span class="badge badge-prompt fn-badge">Prompt</span>
+        </div>
+        <div class="fn-desc">Creates dynamic string prompts with <code>{variable}</code> placeholders. Core building block for all prompt engineering.</div>
+        <div class="fn-hindi">Dynamic prompt banane ke liye moolbhoot class. Variables ko curly braces mein rakhein.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-prompts">CT</span>
+          <div><div class="fn-name">ChatPromptTemplate</div></div>
+          <span class="badge badge-prompt fn-badge">Prompt</span>
+        </div>
+        <div class="fn-desc">Builds multi-role message sequences (system, human, AI) for chat-based LLMs. Supports <code>MessagesPlaceholder</code>.</div>
+        <div class="fn-hindi">Chat model ke liye multi-role message sequence banane wali class.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-chains">LC</span>
+          <div><div class="fn-name">LLMChain</div></div>
+          <span class="badge badge-chain fn-badge">Chain</span>
+        </div>
+        <div class="fn-desc">Classic chain that combines a prompt template with an LLM. Use <code>run()</code> for string output, <code>invoke()</code> for dict.</div>
+        <div class="fn-hindi">Prompt aur LLM ko jodne wali classic chain. <code>run()</code> string return karta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-chains">SO</span>
+          <div><div class="fn-name">StrOutputParser</div></div>
+          <span class="badge badge-chain fn-badge">Chain</span>
+        </div>
+        <div class="fn-desc">LCEL parser that extracts the string content from an LLM response. Commonly the final step in a <code>prompt | llm | parser</code> pipeline.</div>
+        <div class="fn-hindi">LLM response se string content nikalne wala parser. LCEL pipeline ka antim charan.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-memory">CM</span>
+          <div><div class="fn-name">ConversationBufferMemory</div></div>
+          <span class="badge badge-memory fn-badge">Memory</span>
+        </div>
+        <div class="fn-desc">Stores the full conversation history. Access past messages via <code>memory.chat_memory.messages</code>.</div>
+        <div class="fn-hindi">Poori baatcheet ka itihaas store karta hai. Saral aur seedha memory samaadhan.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-agents">IA</span>
+          <div><div class="fn-name">initialize_agent</div></div>
+          <span class="badge badge-agent fn-badge">Agent</span>
+        </div>
+        <div class="fn-desc">Creates an agent from tools + LLM. Choose agent type via <code>AgentType</code> enum (ZERO_SHOT_REACT_DESCRIPTION, CHAT_CONVERSATIONAL_REACT_DESCRIPTION, etc.).</div>
+        <div class="fn-hindi">Tools aur LLM se agent banane ka factory function. Agent type ka chunav AgentType se karein.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-agents">TL</span>
+          <div><div class="fn-name">Tool</div></div>
+          <span class="badge badge-agent fn-badge">Agent</span>
+        </div>
+        <div class="fn-desc">Wraps a Python function with a name and description. The description is critical — the LLM reads it to decide when to call the tool.</div>
+        <div class="fn-hindi">Python function ko LangChain tool mein lapet-ta hai. <code>description</code> field mahatvpurn hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-integration">FA</span>
+          <div><div class="fn-name">FAISS</div></div>
+          <span class="badge badge-integration fn-badge">Vector</span>
+        </div>
+        <div class="fn-desc">Facebook AI Similarity Search — fast vector database. Use <code>FAISS.from_documents()</code> to embed and store, then <code>.as_retriever()</code> for RAG.</div>
+        <div class="fn-hindi">Fast vector database. Documents ko embed karke store karta hai aur RAG ke liye retriever pradaan karta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-chains">RQ</span>
+          <div><div class="fn-name">RetrievalQA</div></div>
+          <span class="badge badge-chain fn-badge">Chain</span>
+        </div>
+        <div class="fn-desc">Q&A chain that retrieves relevant documents from a vector store before answering. Supports stuff, map_reduce, and refine chain types.</div>
+        <div class="fn-hindi">RAG-aadharit Q&A chain. Pehle prasangik documents retrieve karta hai, phir jawab deta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-chains">SS</span>
+          <div><div class="fn-name">SimpleSequentialChain</div></div>
+          <span class="badge badge-chain fn-badge">Chain</span>
+        </div>
+        <div class="fn-desc">Connects chains sequentially. Output of chain1 becomes input of chain2. For single input/output pipelines only.</div>
+        <div class="fn-hindi">Chains ko kram mein jodta hai — pehli ka output doosri ka input banta hai. Ek input/output ke liye.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-chains">SC</span>
+          <div><div class="fn-name">SequentialChain</div></div>
+          <span class="badge badge-chain fn-badge">Chain</span>
+        </div>
+        <div class="fn-desc">Advanced sequential chain with multiple named I/O variables. Map output variables to input variables of the next chain explicitly.</div>
+        <div class="fn-hindi">Ekadhik named variables ko sambhalne wali advanced sequential chain.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-memory">CC</span>
+          <div><div class="fn-name">ConversationChain</div></div>
+          <span class="badge badge-memory fn-badge">Memory</span>
+        </div>
+        <div class="fn-desc">Pre-built chain with built-in memory. Ideal for chatbot-style applications where you need multi-turn conversation.</div>
+        <div class="fn-hindi">Built-in memory ke saath taiyar chain. Chatbot application ke liye aadarsh.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-prompts">MP</span>
+          <div><div class="fn-name">MessagesPlaceholder</div></div>
+          <span class="badge badge-prompt fn-badge">Prompt</span>
+        </div>
+        <div class="fn-desc">Dynamic placeholder in ChatPromptTemplate that injects a list of messages at runtime. Essential for wiring in conversation history.</div>
+        <div class="fn-hindi">ChatPromptTemplate mein dynamic placeholder jo runtime par message list inject karta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-integration">JO</span>
+          <div><div class="fn-name">JsonOutputParser</div></div>
+          <span class="badge badge-integration fn-badge">Parser</span>
+        </div>
+        <div class="fn-desc">Parses LLM output into structured JSON. Can use a Pydantic model for schema definition and validation.</div>
+        <div class="fn-hindi">LLM output ko JSON mein parse karta hai. Pydantic model ke saath schema define kar sakte hain.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-integration">OE</span>
+          <div><div class="fn-name">OpenAIEmbeddings</div></div>
+          <span class="badge badge-integration fn-badge">Embed</span>
+        </div>
+        <div class="fn-desc">OpenAI embedding model wrapper. Converts text into vector representations for similarity search and RAG.</div>
+        <div class="fn-hindi">Text ko vector mein badalne wala OpenAI embedding wrapper. RAG ke liye upyogi.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-models">CO</span>
+          <div><div class="fn-name">ChatOpenAI</div></div>
+          <span class="badge badge-model fn-badge">Model</span>
+        </div>
+        <div class="fn-desc">LangChain wrapper for OpenAI's chat models (gpt-3.5-turbo, gpt-4, etc.). Supports streaming, function calling, and multi-turn chat.</div>
+        <div class="fn-hindi">OpenAI chat model ke liye LangChain wrapper. Streaming aur function calling support karta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-integration">DC</span>
+          <div><div class="fn-name">Document</div></div>
+          <span class="badge badge-integration fn-badge">Schema</span>
+        </div>
+        <div class="fn-desc">Core data class with <code>page_content</code> and <code>metadata</code> fields. Used throughout LangChain for text + annotations.</div>
+        <div class="fn-hindi">LangChain ki mool data class. <code>page_content</code> mein text aur <code>metadata</code> mein metadata store karta hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-agents">AT</span>
+          <div><div class="fn-name">AgentType</div></div>
+          <span class="badge badge-agent fn-badge">Agent</span>
+        </div>
+        <div class="fn-desc">Enum of agent strategies: ZERO_SHOT_REACT_DESCRIPTION, CHAT_CONVERSATIONAL_REACT_DESCRIPTION, STRUCTURED_CHAT_ZERO_SHOT, and more.</div>
+        <div class="fn-hindi">Agent rannitiyon ka enum. Vibhinn upyog maamlon ke liye alag-alag agent prakar.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-memory">SM</span>
+          <div><div class="fn-name">ConversationSummaryMemory</div></div>
+          <span class="badge badge-memory fn-badge">Memory</span>
+        </div>
+        <div class="fn-desc">Compresses long conversations into summaries, reducing token usage. Best for extended chat sessions with limited context windows.</div>
+        <div class="fn-hindi">Lambi baatcheet ko sanshep mein badalta hai, jisse token khapat kam hoti hai.</div>
+      </div>
+
+      <div class="fn-card">
+        <div class="fn-card-top">
+          <span class="fn-icon fn-icon-memory">WM</span>
+          <div><div class="fn-name">ConversationBufferWindowMemory</div></div>
+          <span class="badge badge-memory fn-badge">Memory</span>
+        </div>
+        <div class="fn-desc">Keeps only the last <code>k</code> turns of conversation. Good balance between context and memory usage.</div>
+        <div class="fn-hindi">Keval antim <code>k</code> vaartaalap turns ko yaad rakhta hai — santulit memory upyog.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- TAB 4: SUMMARY -->
+  <!-- ================================================================ -->
+  <div id="panel-summary" class="tab-panel" role="tabpanel">
+
+    <div class="summary-header">
+      <h2>Learning Path Summary</h2>
+      <p>A structured recap of everything covered — from zero to production-ready LangChain applications</p>
+    </div>
+
+    <div class="step-list">
+
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <div class="step-title">Prompt Engineering Basics</div>
+          <div class="step-subtitle">Master <code>PromptTemplate</code> and <code>ChatPromptTemplate</code> for dynamic, role-aware prompts. Understand variable injection, role separation, and format instructions.</div>
+          <div class="step-hindi">Prompt engineering ki neev. Dynamic prompt, role separation aur variable injection ko samjhein.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <div class="step-title">Chain Construction</div>
+          <div class="step-subtitle">Build pipelines with classic <code>LLMChain</code> and modern LCEL pipe syntax. Add output parsers for structured responses.</div>
+          <div class="step-hindi">Classic LLMChain aur aadhunik LCEL pipe syntax se pipeline banana seekhein.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <div class="step-title">Conversation Memory</div>
+          <div class="step-subtitle">Implement <code>ConversationBufferMemory</code>, <code>ConversationSummaryMemory</code>, and <code>ConversationBufferWindowMemory</code> for context-aware chatbots.</div>
+          <div class="step-hindi">Teen prakar ki memory ka upyog karke sandarbh-jaagruk chatbot banana.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <div class="step-title">Tools &amp; Agents</div>
+          <div class="step-subtitle">Wrap Python functions as <code>Tool</code> objects. Create agents that autonomously decide which tool to call using the ReAct pattern.</div>
+          <div class="step-hindi">Python function ko Tool mein lapetein aur ReAct pattern se svaayatt agent banayein.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <div class="step-title">Retrieval-Augmented Generation</div>
+          <div class="step-subtitle">Build RAG pipelines with FAISS vector stores, document embeddings, and <code>RetrievalQA</code> — the backbone of knowledge-based Q&amp;A.</div>
+          <div class="step-hindi">FAISS vector store aur RetrievalQA se gyaan-aadharit prashnottari system banayein.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <div class="step-title">Structured Output &amp; Advanced Parsing</div>
+          <div class="step-subtitle">Use <code>JsonOutputParser</code> with Pydantic models to extract structured JSON. Chain multiple steps with <code>SequentialChain</code>.</div>
+          <div class="step-hindi">JsonOutputParser aur Pydantic model se structured data nikalein. Sequential chain se multi-step pipeline banayein.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">7</div>
+        <div class="step-content">
+          <div class="step-title">Production Agents with Memory</div>
+          <div class="step-subtitle">Combine agents with memory for multi-turn, tool-using chatbots. Wire <code>MessagesPlaceholder</code> into LCEL chains for full control.</div>
+          <div class="step-hindi">Agent aur memory ko milakar production-ready chatbot banayein. MessagesPlaceholder se poorn niyantran prapt karein.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="master-tip">
+      <div class="master-tip-title">Master Tip</div>
+      <div class="master-tip-text">
+        The most powerful LangChain skill is knowing <strong>when to use each primitive</strong>. Start with <code>ChatPromptTemplate</code> + LCEL for 80% of use cases. Add memory when you need context. Add agents only when the execution path is truly unpredictable — most applications don't need them. For RAG, always test with <code>return_source_documents=True</code> before trusting your pipeline.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+(function() {
+  // ----- Theme persistence -----
+  const saved = localStorage.getItem('lc-theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('lc-theme', isDark ? 'light' : 'dark');
+}
+
+// ----- Tab switching -----
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  var panel = document.getElementById('panel-' + id);
+  if (panel) { panel.classList.add('active'); }
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
+}
+
+// ----- Accordion helpers -----
+function animateAccordion(body, opening) {
+  if (opening) {
+    body.style.maxHeight = '0';
+    requestAnimationFrame(function() {
+      body.style.maxHeight = body.scrollHeight + 'px';
+    });
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    requestAnimationFrame(function() {
+      body.style.maxHeight = '0';
+    });
+  }
+}
+
+function toggleLecture(header) {
+  var card = header.closest('.lecture-card');
+  var body = card.querySelector('.lecture-body');
+  var isOpen = card.classList.contains('open');
+  animateAccordion(body, !isOpen);
+  card.classList.toggle('open');
+  header.setAttribute('aria-expanded', !isOpen);
+}
+
+function toggleExercise(header) {
+  var card = header.closest('.ex-card');
+  var body = card.querySelector('.ex-body');
+  var isOpen = card.classList.contains('open');
+  animateAccordion(body, !isOpen);
+  card.classList.toggle('open');
+  header.setAttribute('aria-expanded', !isOpen);
+}
+
+// ----- Prompt action -----
+function sendPrompt(message) {
+  console.log('Prompt:', message);
+  alert('Prompt sent: ' + message);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Core LangChain
+langchain
+langchain-core
+langchain-community
+
+# OpenAI
+langchain-openai
+openai
+
+# NVIDIA
+langchain-nvidia-ai-endpoints
+nvidia-ml-py
+
+# Groq
+langchain-groq
+groq
+
+# RAG - Vector Store
+chromadb
+langchain-chroma
+
+# RAG - Embeddings
+sentence-transformers
+tiktoken
+
+# RAG - Document Loaders & Splitters
+unstructured
+pypdf
+docx2txt
+
+# RAG - Reranking & Retrieval
+rank-bm25
+faiss-cpu
+
+# Environment & Utilities
+python-dotenv
+
+# test spliter
++langchain-text-splitters

@@ -1,0 +1,35 @@
+no 1 
+
+
+from langchain_community.document_loaders import TextLoader
+
+data = TextLoader("05_vector_databases.txt")
+
+docs = data.load()
+
+print(docs[0].page_content)
+
+
+no 2
+
+
+from dotenv import load_dotenv
+load_dotenv()
+from langchain_nvidia_ai_endpoints import ChatNVIDIA
+model = ChatNVIDIA(chat="meta/llama-3.1-8b-instruct")
+response = model.invoke("What is RAG?")
+print(response.content)
+
+
+
+
+no 3
+
+
+
+from langchain_community.document_loaders import TextLoader
+data = TextLoader(r"D:\Gen ai practice\langchan+RAG\New folder\05_vector_databases.txt")
+
+docs = data.load()
+
+print(docs[0].page_content)

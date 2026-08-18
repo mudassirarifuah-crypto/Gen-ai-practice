@@ -1,0 +1,56 @@
+LangChain Framework Overview
+=============================
+
+What is LangChain?
+------------------
+LangChain is an open-source framework designed to simplify the development of applications
+powered by Large Language Models (LLMs). It provides a standard interface for working with
+various LLMs, tools, and data sources, enabling developers to build complex AI-powered
+applications with minimal boilerplate code.
+
+LangChain was created by Harrison Chase and released in October 2022. It quickly became one
+of the most popular AI development frameworks due to its modular design and extensive
+integrations with models like OpenAI GPT, Anthropic Claude, Google Gemini, and open-source
+models via Hugging Face.
+
+Core Components
+---------------
+1. Models: LangChain supports LLMs, Chat Models, and Embedding Models. It provides a unified
+   interface to interact with models from OpenAI, Anthropic, Groq, NVIDIA, Cohere, and many others.
+
+2. Prompts: LangChain's PromptTemplate class allows developers to create reusable and dynamic
+   prompts. It supports few-shot prompting, chain-of-thought prompting, and structured output prompting.
+
+3. Chains: Chains allow you to combine multiple components (LLMs, prompts, tools) into a
+   single pipeline. The most basic chain is LLMChain, which takes a prompt and an LLM and
+   returns a response.
+
+4. Memory: LangChain supports various memory types for maintaining context in conversations.
+   ConversationBufferMemory stores all messages. ConversationSummaryMemory stores a running
+   summary. ConversationWindowMemory keeps only the last N messages.
+
+5. Agents: Agents use LLMs to decide which tools to use and in what order to accomplish a goal.
+   They are ideal for tasks requiring dynamic decision-making such as web search, code execution,
+   and database queries.
+
+6. Tools: LangChain provides built-in tools for web search (Tavily, SerpAPI), code execution,
+   file I/O, calculators, Wikipedia, and more. Custom tools can also be created easily.
+
+LangChain and RAG
+-----------------
+LangChain has first-class support for RAG pipelines. The typical RAG workflow in LangChain:
+
+Step 1 - Load documents using DocumentLoaders (PyPDFLoader, TextLoader, WebBaseLoader).
+Step 2 - Split documents into chunks using RecursiveCharacterTextSplitter.
+Step 3 - Create embeddings using OpenAIEmbeddings or HuggingFaceEmbeddings.
+Step 4 - Store embeddings in a vector store like Chroma or FAISS.
+Step 5 - Create a retriever from the vector store.
+Step 6 - Build a RetrievalQA chain combining the retriever and an LLM.
+Step 7 - Query the chain with natural language questions.
+
+LangSmith
+---------
+LangSmith is LangChain's platform for debugging, testing, evaluating, and monitoring LLM
+applications. It provides full tracing of LangChain runs, making it easy to diagnose issues
+in complex chains and agents. LangSmith integrates seamlessly into any LangChain application
+with just two environment variables.

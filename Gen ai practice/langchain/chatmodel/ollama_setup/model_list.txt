@@ -1,0 +1,7 @@
+deepseek-coder:latest       
+bge-large:latest            
+all-minilm:latest           
+gemma4:e4b                  
+phi3:mini                   
+mistral:7b                  
+qwen2:0.5b                  

@@ -1,0 +1,21 @@
+GEMINI MODELS (May 2026)
+Chat / Reasoning:
+
+gemini-2.5-pro
+gemini-2.5-flash
+gemini-2.5-flash-lite
+gemini-3.1-pro-preview
+gemini-3.1-flash-lite-preview
+
+Embedding Models:
+
+gemini-embedding-2
+text-embedding-004
+
+Vision / Multimodal:
+
+gemini-3.1-flash-image-preview
+
+Audio / Speech:
+
+gemini-live-2.5-flash

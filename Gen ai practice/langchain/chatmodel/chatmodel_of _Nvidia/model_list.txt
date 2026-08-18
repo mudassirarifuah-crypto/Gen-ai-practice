@@ -1,0 +1,31 @@
+NVIDIA NIM MODELS (May 2026)
+Chat / Text Generation:
+
+meta/llama-3.1-8b-instruct
+meta/llama-3.3-70b-instruct
+mistral-small-24b-instruct
+mistral-7b-instruct-v0.3
+mixtral-8x22b-instruct-v0.1
+deepseek-r2
+qwen3
+openai/gpt-oss-120b
+
+Embedding Models:
+
+nv-embedqa-mistral-7b-v2
+nv-embedcode-7b-v1
+llama-nemotron-embed-vl-1b-v2
+
+Vision / Multimodal:
+
+nvlm-d-72b
+llama-3.2-90b-vision-instruct
+
+Speech:
+
+parakeet-ctc-1.1b
+magpie-tts
+
+Safety:
+
+nemotron-content-safety

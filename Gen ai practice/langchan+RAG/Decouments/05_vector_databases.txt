@@ -1,0 +1,76 @@
+Vector Databases: A Practical Guide for RAG Applications
+=========================================================
+
+Introduction
+------------
+A vector database is a specialized database that stores data as high-dimensional numerical
+vectors (embeddings) and enables fast similarity search. Unlike traditional databases that
+search for exact matches, vector databases search for the most semantically similar entries
+using distance metrics such as cosine similarity, Euclidean distance, and dot product.
+
+Vector databases are essential for modern AI applications, especially Retrieval-Augmented
+Generation (RAG), semantic search, recommendation systems, image similarity search, and
+anomaly detection.
+
+How Embeddings Work
+-------------------
+An embedding is a numerical representation of data (text, image, audio) in a high-dimensional
+vector space. Semantically similar content produces vectors that are close together in this
+space. For example, the sentences "I love cats" and "I adore felines" would have very similar
+embedding vectors because they carry the same meaning.
+
+Embedding models such as OpenAI text-embedding-ada-002, Sentence Transformers (all-MiniLM-L6-v2),
+and NVIDIA NV-Embed convert raw text into these numerical vectors.
+
+ChromaDB
+--------
+ChromaDB is an open-source, lightweight vector database designed for AI applications. It is
+easy to set up and runs entirely in-memory or persists to disk. ChromaDB integrates natively
+with LangChain and LlamaIndex. It supports filtering by metadata alongside vector search.
+ChromaDB is ideal for local development, prototyping, and small to medium-scale RAG projects.
+
+Basic usage:
+  - Create a client: chromadb.Client() or chromadb.PersistentClient(path="./db")
+  - Create a collection: client.create_collection("my_docs")
+  - Add documents with embeddings and metadata
+  - Query with: collection.query(query_embeddings=..., n_results=5)
+
+FAISS (Facebook AI Similarity Search)
+--------------------------------------
+FAISS is a library developed by Facebook AI Research for efficient similarity search and
+clustering of dense vectors. It is highly optimized for speed and can handle millions to
+billions of vectors. FAISS supports both CPU and GPU operations. It does not have a built-in
+server; it runs as a library within your application.
+
+FAISS is best suited for offline batch processing and large-scale retrieval tasks where
+maximum speed is critical.
+
+Pinecone
+--------
+Pinecone is a fully managed cloud vector database. It handles infrastructure, scaling, and
+maintenance automatically. Pinecone supports real-time upserts, filtering by metadata, and
+hybrid search (combining dense and sparse vectors). It is ideal for production applications
+requiring high availability and scalability without managing infrastructure.
+
+Weaviate
+--------
+Weaviate is an open-source vector database that supports both cloud-hosted and self-hosted
+deployments. It features built-in modules for text vectorization, image search, and question
+answering. Weaviate uses a GraphQL API and supports multi-modal search across text, images,
+and other data types.
+
+Choosing the Right Vector Database
+-----------------------------------
+For local development and prototyping:   ChromaDB or FAISS
+For production with managed services:    Pinecone or Weaviate Cloud
+For self-hosted production:              Weaviate, Qdrant, or Milvus
+For maximum speed on large datasets:     FAISS with GPU support
+For hybrid search (keyword + semantic):  Weaviate or Elasticsearch with vector plugin
+
+Best Practices
+--------------
+1. Choose chunk sizes wisely: 256-512 tokens per chunk typically works best for RAG.
+2. Add rich metadata to documents to enable filtered retrieval.
+3. Use the same embedding model for indexing and querying — never mix models.
+4. Evaluate retrieval quality using metrics like hit rate and Mean Reciprocal Rank (MRR).
+5. Implement re-ranking after retrieval to improve final answer quality.
